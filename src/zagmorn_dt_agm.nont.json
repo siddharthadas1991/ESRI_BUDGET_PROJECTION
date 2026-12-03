@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP Object Node Type ZAGMORN_DT_AGM",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZAGMORN_DT_AGM",
+  "sapObjectType": "ZAGMORN_DT_AGM",
+  "rootNode": true
+}

@@ -1,0 +1,189 @@
+managed implementation in class ZORN_BI_DSTR_H unique;
+strict ( 2 );
+with draft;
+
+
+define behavior for ZORN_RV_DSTR_H alias Header
+persistent table zorn_dt_dstr_h
+draft table zorn_dt_dstr_hd
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( instance )
+{
+  field ( readonly )
+  SapUUID,
+  SetRelease,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed )
+  SapUUID;
+
+  field ( mandatory )
+  FiscalYr, DistType;
+
+  create ( authorization : global );
+  update ( features : instance );
+  delete ( features : instance );
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit ;
+  draft action Resume;
+  draft determine action Prepare;
+
+
+  validation validateEntry on save { create; update; field FiscalYr; }
+  determine action ValidateMandatoryEntry { validation validateEntry; }
+
+  action toggleRelease result [1] $self;
+
+  action ( features : instance ) uploadExcel_d1 deep parameter ZORN_AE_UPLOAD;
+
+  action ( features : instance ) uploadExcel_d2 deep parameter ZORN_AE_UPLOAD;
+
+  action ( features : instance ) uploadExcel_d3 deep parameter ZORN_AE_UPLOAD;
+
+
+
+
+  association _Detail1 { create ( features : instance ); with draft; }
+  association _Detail2 { create ( features : instance ); with draft; }
+  association _Detail3 { create ( features : instance ); with draft; }
+
+  mapping for zorn_dt_dstr_h corresponding
+    {
+      SapUUID            = sap_uuid;
+      FiscalYr           = fiscal_yr;
+      DistType           = dist_type;
+      SetRelease         = set_release;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+define behavior for ZORN_RV_DSTR_D1 alias Detail1
+persistent table zorn_dt_dstr_d1
+draft table zorn_dt_dstr_d1d
+etag master LocalLastChangedAt
+lock dependent by _Header
+authorization dependent by _Header
+{
+  field ( readonly )
+  item_uuid,
+  h_sap_uuid,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed )
+  item_uuid;
+
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _Header { with draft; }
+
+  mapping for zorn_dt_dstr_d1 corresponding
+    {
+      item_uuid          = item_uuid;
+      h_sap_uuid         = h_sap_uuid;
+      AcctGroup          = acct_group;
+      SrcOfCost          = src_of_cost;
+      EntityName         = entity;
+      ratio_perc         = ratio_perc;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+define behavior for ZORN_RV_DSTR_D2 alias Detail2
+persistent table zorn_dt_dstr_d2
+draft table zorn_dt_dstr_d2d
+etag master LocalLastChangedAt
+lock dependent by _Header
+authorization dependent by _Header
+{
+  field ( readonly )
+  item_uuid,
+  h_sap_uuid,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed )
+  item_uuid;
+
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _Header { with draft; }
+
+  mapping for zorn_dt_dstr_d2 corresponding
+    {
+      item_uuid          = item_uuid;
+      h_sap_uuid         = h_sap_uuid;
+      AcctGroup          = acct_group;
+      SrcOfCost          = src_of_cost;
+      Division           = division;
+      ratio_perc         = ratio_perc;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}
+
+define behavior for ZORN_RV_DSTR_D3 alias Detail3
+persistent table zorn_dt_dstr_d3
+draft table zorn_dt_dstr_d3d
+etag master LocalLastChangedAt
+lock dependent by _Header
+authorization dependent by _Header
+{
+  field ( readonly )
+  item_uuid,
+  h_sap_uuid,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed )
+  item_uuid;
+
+  update ( features : instance );
+  delete ( features : instance );
+
+  association _Header { with draft; }
+
+  mapping for zorn_dt_dstr_d3 corresponding
+    {
+      item_uuid          = item_uuid;
+      h_sap_uuid         = h_sap_uuid;
+      AcctGroup          = acct_group;
+      Division           = division;
+      Vertical           = vertical;
+      ratio_perc         = ratio_perc;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}

@@ -1,0 +1,117 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Budget Detail',
+    typeNamePlural: 'Budget Details',
+    title: {
+        type: #STANDARD,
+        label: 'Account Group',
+        value: 'AcctGroup'
+    }
+}
+annotate entity ZORN_PV_BUDGET_D with
+{
+  @UI.facet: [
+    {
+      id: 'i_1',
+      purpose: #STANDARD,
+      position: 10,
+      label: 'General Information',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_1'
+    },
+    {
+      id: 'i_2',
+      purpose: #STANDARD,
+      position: 20,
+      label: 'Value Information',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_2'
+    },
+    {
+      id: 'i_3',
+      purpose: #STANDARD,
+      position: 30,
+      label: 'Administrative Data',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_3'
+    }
+  ]
+
+  @UI.hidden: true
+  item_uuid;
+
+  @UI.hidden: true
+  h_sap_uuid;
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 10 }]
+  @EndUserText.label: 'Line No.'
+  @UI.hidden: true
+  Line_No;
+
+  @UI.lineItem: [{ position: 20 , importance: #HIGH , cssDefault.width: '14rem' },
+                  { type: #FOR_ACTION,
+                    dataAction: 'ZORN_PV_BUDGET_H.uploadExcel',
+                    label: 'Upload Excel' } ]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 20 }]
+  @EndUserText.label: 'Account Group'
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_ACGRP1' , element: 'AccountGroup' } }] 
+  AcctGroup;
+
+  @UI.lineItem: [{ position: 30 , importance: #HIGH , cssDefault.width: '14rem'}]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 30 }]
+  @EndUserText.label: 'Parent Division'
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_ACGRP2' , element: 'ParentDivision' } }]
+  ParentDiv;
+
+  @UI.lineItem: [{ position: 40 , importance: #HIGH , cssDefault.width: '14rem'}]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 40 }]
+  @EndUserText.label: 'Vertical'
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_STD_VERC' , element: 'Code' } }]
+  Vertical;
+
+  @UI.lineItem: [{ position: 50 , importance: #HIGH , cssDefault.width: '8rem'}]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 50 }]
+  @EndUserText.label: 'Q1'
+  Q1;
+
+  @UI.lineItem: [{ position: 60 , importance: #HIGH , cssDefault.width: '8rem'}]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 60 }]
+  @EndUserText.label: 'Q2'
+  Q2;
+
+  @UI.lineItem: [{ position: 70 , importance: #HIGH , cssDefault.width: '8rem'}]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 70 }]
+  @EndUserText.label: 'Q3'
+  Q3;
+
+  @UI.lineItem: [{ position: 80 , importance: #HIGH , cssDefault.width: '8rem'}]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 80 }]
+  @EndUserText.label: 'Q4'
+  Q4;
+
+  @UI.lineItem: [{ position: 90 , importance: #HIGH , cssDefault.width: '8rem'}]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 90 }]
+  @EndUserText.label: 'Fiscal Year Total'
+  FYrTot;
+
+   
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 10 }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+ 
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 20 }]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+ 
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 30 }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+ 
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 40 }]
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

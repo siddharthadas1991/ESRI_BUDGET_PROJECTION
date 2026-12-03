@@ -1,0 +1,35 @@
+projection;
+strict ( 2 );
+
+use draft;
+use side effects;
+
+define behavior for ZORN_PV_AGM alias agm_root
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _details { create; with draft; } }
+
+define behavior for ZORN_PV_AGM1 alias agm1_root
+{
+  use update;
+  use delete;
+
+
+
+  side effects
+  {
+    field gl_account affects field ( gl_description );
+  }
+
+  use association _Header { with draft; }
+
+}

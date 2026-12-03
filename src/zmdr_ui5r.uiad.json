@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Manage Distribution Ratios",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Manage Distribution Ratios - MDR"
+  },
+  "ui5AppDetails": {
+    "appId": "zmdr"
+  },
+  "navigation": {
+    "targetMappingId": "ZMDR_UI5R_TM",
+    "semanticObject": "zmdr",
+    "action": "Manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZMDR_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Manage Distribution Ratios - MDR"
+      }
+    }
+  ]
+}

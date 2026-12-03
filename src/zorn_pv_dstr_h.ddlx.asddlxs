@@ -1,0 +1,104 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName:       'Distribution',
+    typeNamePlural: 'Distributions',
+    title:          { type: #STANDARD, value: 'FiscalYr' },
+    description:    { type: #STANDARD, value: 'DistType' }
+  },
+  presentationVariant: [{
+    sortOrder:      [{ by: 'FiscalYr', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate entity ZORN_PV_DSTR_H with
+{
+  //------------------------------------------------------------------
+  // Object page sections
+  //------------------------------------------------------------------
+  @UI.facet: [
+    { id:              'GeneralInfo',
+      purpose:         #STANDARD,
+      type:            #IDENTIFICATION_REFERENCE,
+      label:           'General Information',
+      position:        10 },
+
+    { id:              'Detail1',
+      purpose:         #STANDARD,
+      type:            #LINEITEM_REFERENCE,
+      label:           'Normal Division',
+      position:        20,
+      targetElement:   '_Detail1' },
+
+    { id:              'Detail2',
+      purpose:         #STANDARD,
+      type:            #LINEITEM_REFERENCE,
+      label:           'Parent Division',
+      position:        30,
+      targetElement:   '_Detail2' },
+
+    { id:              'Detail3',
+      purpose:         #STANDARD,
+      type:            #LINEITEM_REFERENCE,
+      label:           'Vertical',
+      position:        40,
+      targetElement:   '_Detail3' },
+
+    { id:              'AdminData',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Administrative Data',
+      targetQualifier: 'AdminData',
+      position:        50 }
+  ]
+
+  //------------------------------------------------------------------
+  // Fields
+  //------------------------------------------------------------------
+  @UI.hidden: true
+  SapUUID;
+   
+  @UI: {
+    selectionField: [{ position: 10 }],
+    lineItem:       [ { position: 10 , importance: #HIGH }, 
+                      { type: #FOR_ACTION, position: 30 ,dataAction: 'toggleRelease', label: 'Released Y/N' } ],
+    identification: [ { position: 10 }, 
+                      { type: #FOR_ACTION, position: 30 ,dataAction: 'toggleRelease', label: 'Released Y/N' } ]
+  }
+  
+  @EndUserText.label: 'Fiscal Year'
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_FISCALYR' , element: 'FiscalYear' } }]
+  FiscalYr;
+
+  @UI: {
+    lineItem:       [{ position: 20, importance: #HIGH, label: 'Distribution Type' }],
+    identification: [{ position: 20, label: 'Distribution Type' }],
+    selectionField: [{ position: 20 }]
+  }
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_DIST_TYPE' , element: 'Code' } }]
+  DistType;
+
+  @UI: {
+    lineItem:       [{ position: 30, importance: #MEDIUM, label: 'Released' }],
+    identification: [{ position: 30, label: 'Released' }]
+  }
+  SetRelease;
+
+  //------------------------------------------------------------------
+  // Administrative Data
+  //------------------------------------------------------------------
+  @UI.fieldGroup: [{ qualifier: 'AdminData', position: 10, label: 'Created By' }]
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminData', position: 20, label: 'Created On' }]
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminData', position: 30, label: 'Last Changed By' }]
+  LastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminData', position: 40, label: 'Last Changed On' }]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

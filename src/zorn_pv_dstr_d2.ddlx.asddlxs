@@ -1,0 +1,90 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName:       'Parent Division',
+    typeNamePlural: 'Parent Division',
+    title:          { type: #STANDARD, value: 'AcctGroup' },
+    description:    { type: #STANDARD, value: 'SrcOfCost' }
+  }
+}
+annotate entity ZORN_PV_DSTR_D2 with
+{
+  //------------------------------------------------------------------
+  // Line object page sections (when user clicks the > arrow)
+  //------------------------------------------------------------------
+  @UI.facet: [
+    { id:              'Detail2Info',
+      purpose:         #STANDARD,
+      type:            #IDENTIFICATION_REFERENCE,
+      label:           'General Information',
+      position:        10 },
+
+    { id:              'AdminData',
+      purpose:         #STANDARD,
+      type:            #FIELDGROUP_REFERENCE,
+      label:           'Administrative Data',
+      targetQualifier: 'AdminData',
+      position:        20 }
+  ]
+
+  //------------------------------------------------------------------
+  // Keys (hidden)
+  //------------------------------------------------------------------
+  @UI.hidden: true
+  item_uuid;
+
+  @UI.hidden: true
+  h_sap_uuid;
+
+  //------------------------------------------------------------------
+  // Table columns + line fields
+  //------------------------------------------------------------------
+  @UI: { 
+    identification: [{ position: 10, label: 'Account Group' }]
+  }
+  @UI.lineItem: [{ position: 20 , importance: #HIGH , label: 'Account Group' },
+                  { type: #FOR_ACTION,
+                    dataAction: 'ZORN_PV_DSTR_H.uploadExcel_d2',
+                    label: 'Upload Excel' } ]
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_ACGRP1' , element: 'AccountGroup' } }]
+  AcctGroup;
+
+  @UI: {
+    lineItem:       [{ position: 20, importance: #HIGH, label: 'Source of Cost' }],
+    identification: [{ position: 20, label: 'Source of Cost' }]
+  }
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_SC_COST' , element: 'Code' } }]
+  SrcOfCost;
+
+  @UI: {
+    lineItem:       [{ position: 30, importance: #HIGH, label: 'Division' }],
+    identification: [{ position: 30, label: 'Division' }]
+  }
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_STD_DIV' , element: 'Code' } }]
+  Division;
+  
+  @UI: {
+    lineItem:       [{ position: 40, importance: #HIGH, label: 'Ratio %' }],
+    identification: [{ position: 40, label: 'Ratio %' }]
+  }
+  @EndUserText.label: 'Ratio %' 
+  ratio_perc;
+
+  //------------------------------------------------------------------
+  // Administrative Data
+  //------------------------------------------------------------------
+  @UI.fieldGroup: [{ qualifier: 'AdminData', position: 10, label: 'Created By' }]
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminData', position: 20, label: 'Created On' }]
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminData', position: 30, label: 'Last Changed By' }]
+  LastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminData', position: 40, label: 'Last Changed On' }]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

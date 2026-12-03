@@ -1,0 +1,13 @@
+@EndUserText: {
+  label: 'Service Definition for ZORN_PV_AGM'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZORN_PV_AGM'
+  }
+}
+define service ZORN_SD_AGM
+  provider contracts odata_v4_ui {
+  expose ZORN_PV_AGM  as agm_root;
+  expose ZORN_PV_AGM1 as agm1_root;
+}

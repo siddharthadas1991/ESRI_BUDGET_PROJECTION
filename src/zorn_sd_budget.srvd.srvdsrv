@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Def Budget'
+define service ZORN_SD_BUDGET {
+  expose ZORN_PV_BUDGET_H;
+  expose ZORN_PV_BUDGET_D;
+}

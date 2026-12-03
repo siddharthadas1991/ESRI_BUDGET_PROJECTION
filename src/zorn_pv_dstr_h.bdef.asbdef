@@ -1,0 +1,65 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZORN_PV_DSTR_H alias Header
+{
+  use create;
+  use update;
+  use delete;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+
+  use action uploadExcel_d1;
+  use action uploadExcel_d2;
+  use action uploadExcel_d3;
+
+  use action toggleRelease;
+
+  side effects
+  {
+    field DistType affects $self, entity _Detail1, entity _Detail2, entity _Detail3;
+
+    action uploadExcel_d1 affects entity _Detail1;
+
+    action uploadExcel_d2 affects entity _Detail2;
+
+    action uploadExcel_d3 affects entity _Detail3;
+
+    action toggleRelease affects entity _Detail1 , entity _Detail2, entity _Detail3;
+
+  }
+
+  use association _Detail1 { create; with draft; }
+  use association _Detail2 { create; with draft; }
+  use association _Detail3 { create; with draft; }
+}
+
+define behavior for ZORN_PV_DSTR_D1 alias Detail1
+{
+  use update;
+  use delete;
+
+  use association _Header { with draft; }
+}
+
+define behavior for ZORN_PV_DSTR_D2 alias Detail2
+{
+  use update;
+  use delete;
+
+  use association _Header { with draft; }
+}
+
+define behavior for ZORN_PV_DSTR_D3 alias Detail3
+{
+  use update;
+  use delete;
+
+  use association _Header { with draft; }
+}

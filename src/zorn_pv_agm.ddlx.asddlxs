@@ -1,0 +1,74 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Account Group Mapping',
+    typeNamePlural: 'Account Group Mappings',
+    title: {
+        type: #STANDARD,
+        label: 'Company Code',
+        value: 'CompanyCode'
+    }
+}
+annotate entity ZORN_PV_AGM with
+{
+  @UI.facet: [
+    {
+      id: 'i_1',
+      purpose: #STANDARD,
+      position: 10,
+      label: 'General Information',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_1'
+    },
+    {
+      id: '_Items',
+      purpose: #STANDARD,
+      position: 20,
+      label: 'Mapping',
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_details'        // composition exposed in ZORN_PV_AGM
+    },
+    {
+      id: 'i_3',
+      purpose: #STANDARD,
+      position: 30,
+      label: 'Administrative Data',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_3'
+    } 
+  ]
+
+  @UI.hidden: true
+  SapUUID;
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 10 }]
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_CompanyCode', element: 'CompanyCode' }
+  }]
+  @EndUserText.label: 'Company Code' 
+  CompanyCode; 
+  
+  @UI.lineItem: [{ position: 100 }]
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 10 }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.lineItem: [{ position: 110 }]
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 20 }]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @UI.lineItem: [{ position: 120 }]
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 30 }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @UI.lineItem: [{ position: 130 }]
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 40 }]
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

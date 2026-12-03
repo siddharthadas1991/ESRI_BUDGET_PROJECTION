@@ -1,0 +1,59 @@
+projection;
+strict ( 2 );
+use draft;
+use side effects;
+
+define behavior for ZORN_PV_BUDGET_H alias Header
+{
+  use create;
+  use update;
+  use delete;
+
+  use action ValidateMandatoryEntry;
+
+  use action Activate;
+  use action Discard;
+  use action Edit;
+  use action Resume;
+  use action Prepare;
+
+  use action copyBudget;
+  use action setDefault;
+  use action uploadExcel;
+  use action toggleRelease;
+
+  use association _details { create; with draft; }
+
+  side effects
+  {
+    determine action ValidateMandatoryEntry executed on entity _details
+    affects field Q1Tot, field Q2Tot, field Q3Tot, field Q4Tot, field FiscalYrTot;
+
+    // refresh table + totals after Excel upload
+    action uploadExcel affects entity _details,
+      field Q1Tot, field Q2Tot, field Q3Tot, field Q4Tot, field FiscalYrTot;
+
+    action toggleRelease affects entity _details;
+
+  }
+
+}
+
+define behavior for ZORN_PV_BUDGET_D alias Details
+{
+  use update;
+  use delete;
+
+  use association _Header { with draft; }
+
+
+  side effects
+  {
+    field ParentDiv affects $self, field Vertical, permissions ( field Vertical );
+    field q1 affects entity _Header, $self;
+    field q2 affects entity _Header, $self;
+    field q3 affects entity _Header, $self;
+    field q4 affects entity _Header, $self;
+    $self affects entity _Header;
+  }
+}

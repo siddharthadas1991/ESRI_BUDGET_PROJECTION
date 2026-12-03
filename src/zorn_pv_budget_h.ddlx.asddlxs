@@ -1,0 +1,164 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Budget Projection',
+    typeNamePlural: 'Budget Projection',
+    title: {
+        type: #STANDARD,
+        label: 'Fiscal Year',
+        value: 'FiscalYr'
+    },
+    description: {
+        type: #STANDARD,
+        label: 'Type',
+        value: 'BudgProj'
+    }
+}
+annotate entity ZORN_PV_BUDGET_H with
+{
+  @UI.facet: [
+    {
+      id: 'i_1',
+      purpose: #STANDARD,
+      position: 10,
+      label: 'General Information',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_1'
+    },
+    {
+      id: 'i_2',
+      purpose: #STANDARD,
+      position: 20,
+      label: 'Summarize Information',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_2'
+    },
+    {
+      id: '_Items',
+      purpose: #STANDARD,
+      position: 30,
+      label: 'Budget Details',
+      type: #LINEITEM_REFERENCE,
+      targetElement: '_details'        // composition exposed in ZORN_PV_BUDGET_H
+    },
+    {
+      id: 'i_3',
+      purpose: #STANDARD,
+      position: 40,
+      label: 'Administrative Data',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_3'
+    }
+  ]
+
+  @UI.hidden: true
+  SapUUID; 
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 10 }]
+  @EndUserText.label: 'Type'
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_BUD_PRJ' , element: 'Code' } }]
+  
+  @UI: {
+    lineItem:       [ { position: 10 },
+                      { type: #FOR_ACTION, position: 10 , dataAction: 'copyBudget', label: 'Copy Budget' },
+                      { type: #FOR_ACTION, position: 20 ,dataAction: 'setDefault', label: 'Set as default' },
+                      { type: #FOR_ACTION, position: 30 ,dataAction: 'toggleRelease', label: 'Released Y/N' } ],
+    identification: [ { position: 10 },
+                      { type: #FOR_ACTION, position: 10 ,dataAction: 'copyBudget', label: 'Copy Budget' },
+                      { type: #FOR_ACTION, position: 20 ,dataAction: 'setDefault', label: 'Set as default' },
+                      { type: #FOR_ACTION, position: 30 ,dataAction: 'toggleRelease', label: 'Released Y/N' } ]
+  }
+  
+  BudgProj;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 20 }]
+  @EndUserText.label: 'Fiscal Year'
+  @Consumption.valueHelpDefinition: [{ entity : { name: 'ZORN_VH_FISCALYR' , element: 'FiscalYear' } }]
+  FiscalYr;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 30 }]
+  @EndUserText.label: 'Budget Version'
+  BudgetVer;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 40 }]
+  @EndUserText.label: 'Set as Default'
+  SetDeflt;
+  
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 50 }]
+  @EndUserText.label: 'Set as Release'
+  set_release;
+  
+  @UI.lineItem: [{ position: 91 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 60 }]
+  @EndUserText.label: 'Markup %'
+  markup_perc;
+  
+  @UI.lineItem: [{ position: 92 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 70 }]
+  @EndUserText.label: 'Base Budget Version'
+  base_budget_ver;
+  
+  @UI.lineItem: [{ position: 93 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 80 }]
+  @EndUserText.label: 'Base Budget SAPId'
+  base_budget_sapid;
+  
+  @UI.lineItem: [{ position: 94 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 90 }]
+  @EndUserText.label: 'Base Budget Fiscal Year'
+  base_budget_fyr;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 10 }]
+  @EndUserText.label: 'Q1 Total'
+  Q1Tot;
+
+  @UI.lineItem: [{ position: 70 }]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 20 }]
+  @EndUserText.label: 'Q2 Total'
+  Q2Tot;
+
+  @UI.lineItem: [{ position: 80 }]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 30 }]
+  @EndUserText.label: 'Q3 Total'
+  Q3Tot;
+
+  @UI.lineItem: [{ position: 90 }]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 40 }]
+  @EndUserText.label: 'Q4 Total'
+  Q4Tot;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'i_2', position: 50 }]
+  @EndUserText.label: 'Fiscal Year Total'
+  FiscalYrTot;
+
+
+  @UI.lineItem: [{ position: 100 }]
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 10 }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.lineItem: [{ position: 110 }]
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 20 }]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @UI.lineItem: [{ position: 120 }]
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 30 }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @UI.lineItem: [{ position: 130 }]
+  @UI.fieldGroup: [{ qualifier: 'i_3', position: 40 }]
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

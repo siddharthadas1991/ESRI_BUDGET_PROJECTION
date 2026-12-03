@@ -1,0 +1,8 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for ZORN_AE_UPLOAD //alias <alias_name>
+{
+    association _File with hierarchy;
+}

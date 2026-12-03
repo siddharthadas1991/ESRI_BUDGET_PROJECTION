@@ -1,0 +1,140 @@
+managed;
+strict ( 2 );
+with draft;
+
+define behavior for ZORN_RV_BUDGET_H alias Header
+implementation in class ZORN_BI_BUDGET_H unique
+persistent table zorn_dt_budget_h
+draft table zorn_dt_bud_h_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( instance )
+{
+  field ( readonly )
+  SapUUID,
+  FiscalYrTot,
+  SetDeflt,
+  set_release,
+  markup_perc,
+  base_budget_ver,
+  base_budget_sapid,
+  base_budget_fyr,
+  Q1Tot,
+  Q2Tot,
+  Q3Tot,
+  Q4Tot,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( mandatory )
+  BudgProj, BudgetVer, FiscalYr;
+
+  field ( numbering : managed )
+  SapUUID;
+
+  create ( authorization : global );
+
+  update ( features : instance );           // was: update;
+  delete ( features : instance );           // was: delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action ( features : instance ) Edit;    // was: draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  validation validateEntry on save { create; update; field FiscalYr, BudgProj, BudgetVer; }
+  determine action ValidateMandatoryEntry { validation validateEntry; }
+
+  factory action ( features : instance ) copyBudget parameter ZORN_AE_COPY_BUDGET [1];
+
+  action ( precheck, features : instance ) setDefault result [1] $self;
+
+  action ( features : instance ) toggleRelease result [1] $self;
+
+  action ( features : instance ) uploadExcel deep parameter ZORN_AE_UPLOAD;
+
+  association _details { create ( features : instance ); with draft; }   // was: { create; with draft; }
+
+
+
+  mapping for zorn_dt_budget_h corresponding
+    {
+      SapUUID            = sap_uuid;
+      BudgProj           = budg_proj;
+      BudgetVer          = budget_ver;
+      FiscalYr           = fiscal_yr;
+      FiscalYrTot        = fiscal_yr_tot;
+      markup_perc        = markup_perc;
+      base_budget_ver    = base_budget_ver;
+      base_budget_sapid  = base_budget_sapid;
+      base_budget_fyr    = base_budget_fyr;
+      Q1Tot              = q1_tot;
+      Q2Tot              = q2_tot;
+      Q3Tot              = q3_tot;
+      Q4Tot              = q4_tot;
+      SetDeflt           = set_deflt;
+      set_release        = set_release;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+
+}
+
+define behavior for ZORN_RV_BUDGET_D alias Details
+implementation in class ZORN_BI_BUDGET_D unique
+persistent table zorn_dt_budget_d
+draft table zorn_dt_bud_d_d
+lock dependent by _Header
+authorization dependent by _Header
+{
+
+  field ( readonly ) item_uuid, h_sap_uuid, Line_No, FYrTot, CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed ) item_uuid;
+
+  field ( features : instance ) Vertical;
+
+  determination SetDefaultlineid on modify { create; delete; }
+
+  determination clearVertical on modify { field ParentDiv; }
+
+  determination calculate on modify { field q1, q2, q3, q4; }
+
+  determination recalcOnDelete on modify { delete; }
+
+  update;
+  delete;
+
+  mapping for zorn_dt_budget_d corresponding
+    {
+      item_uuid          = item_uuid;
+      h_sap_uuid         = h_sap_uuid;
+      AcctGroup          = acct_group;
+      FYrTot             = f_yr_tot;
+      ParentDiv          = parent_div;
+      vertical           = vertical;
+      q1                 = q1;
+      q2                 = q2;
+      q3                 = q3;
+      q4                 = q4;
+      Line_No            = line_no;
+      CreatedAt          = created_at;
+      CreatedBy          = created_by;
+      LastChangedAt      = last_changed_at;
+      LastChangedBy      = last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+
+  association _Header { with draft; }
+}

@@ -1,0 +1,101 @@
+managed;
+strict ( 2 );
+with draft;
+
+define behavior for ZORN_RV_AGM alias agm_root
+implementation in class ZORN_BI_AGM unique
+persistent table zorn_dt_agm
+draft table zorn_dt_agm_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( instance )
+{
+  field ( readonly )
+  SapUUID,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( mandatory )
+  CompanyCode;
+
+  field ( numbering : managed )
+  SapUUID;
+
+  create ( authorization : global );
+  update;
+  delete;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  validation validateEntry on save { create; update; field CompanyCode; }
+  determine action ValidateMandatoryEntry { validation validateEntry; }
+
+  association _details { create; with draft; }
+
+  mapping for zorn_dt_agm corresponding
+    {
+      SapUUID            = sap_uuid;
+      CompanyCode        = company_code;
+      CreatedBy          = created_by;
+      CreatedAt          = created_at;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+
+}
+
+
+define behavior for ZORN_RV_AGM1 alias agm1_root
+implementation in class ZORN_BI_AGM1 unique
+persistent table zorn_dt_agm1
+draft table zorn_dt_agm1_d
+lock dependent by _Header
+authorization dependent by _Header
+{
+
+  field ( readonly ) item_uuid,
+  h_sap_uuid,
+  Line_No,
+  gl_description ,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed ) item_uuid;
+
+  determination SetDefaultlineid on modify { create; delete; }
+
+  determination get_gl_desc_name on modify { field gl_account; }
+
+  update;
+  delete;
+
+  mapping for zorn_dt_agm1 corresponding
+    {
+      item_uuid          = item_uuid;
+      h_sap_uuid         = h_sap_uuid;
+      gl_account         = gl_account;
+      gl_description     = gl_description;
+      acct_group_l3      = acct_group_l3;
+      acct_group_l1      = acct_group_l1;
+      acct_group_l2      = acct_group_l2;
+      Line_No            = line_no;
+      CreatedAt          = created_at;
+      CreatedBy          = created_by;
+      LastChangedAt      = last_changed_at;
+      LastChangedBy      = last_changed_by;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+
+  association _Header { with draft; }
+}

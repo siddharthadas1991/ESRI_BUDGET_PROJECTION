@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "Manage Company Budget",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "Manage Company Budget - MCB"
+  },
+  "ui5AppDetails": {
+    "appId": "zmcb"
+  },
+  "navigation": {
+    "targetMappingId": "ZMCB_UI5R_TM",
+    "semanticObject": "zmcb",
+    "action": "Manage",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZMCB_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "Manage Company Budget - MCB"
+      }
+    }
+  ]
+}

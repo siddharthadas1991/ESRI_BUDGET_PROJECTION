@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+    typeName: 'Mapping Line',
+    typeNamePlural: 'Mapping'
+}
+annotate entity ZORN_PV_AGM1 with
+{
+
+  @UI.facet: [
+    {
+      id: 'i_1',
+      purpose: #STANDARD,
+      position: 10,
+      label: 'Header Information',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'i_1'
+    }
+  ]
+
+
+  @UI.hidden: true
+  item_uuid;
+
+  @UI.hidden: true
+  h_sap_uuid;
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 10 }]
+  @EndUserText.label: '#'
+  @UI.hidden: true
+  Line_No;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 20 }]
+  @EndUserText.label: 'Account Group Level 1'
+  
+  acct_group_l1;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 30 }]
+  @EndUserText.label: 'Account Group Level 2'
+  acct_group_l2;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 40 }]
+  @EndUserText.label: 'Account Group Level 3'
+  acct_group_l3;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 50 }]
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'ZORN_VH_GLAC', element: 'GLAccount' } }
+  ]
+  @EndUserText.label: 'G/L Account'
+  gl_account;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'i_1', position: 60 }]
+  @EndUserText.label: 'G/L Description'
+  gl_description;
+
+  @UI.hidden: true
+  CreatedBy;
+  @UI.hidden: true
+  CreatedAt;
+  @UI.hidden: true
+  LastChangedBy;
+  @UI.hidden: true
+  LastChangedAt;
+  @UI.hidden: true
+  LocalLastChangedAt;
+}

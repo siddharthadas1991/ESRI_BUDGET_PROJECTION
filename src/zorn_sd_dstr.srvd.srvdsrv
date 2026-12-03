@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Def Distribution'
+define service ZORN_SD_DSTR {
+  expose ZORN_PV_DSTR_H;
+  expose ZORN_PV_DSTR_D1;
+  expose ZORN_PV_DSTR_D2;
+  expose ZORN_PV_DSTR_D3;
+}
